@@ -19,9 +19,9 @@ MIT License
   5. Edit `.env`
      - Enter camera Token (from step 3) to `PRUSA_CONNECT_CAMERA_TOKEN=`
      - Enter identifier to `PRUSA_CONNECT_CAMERA_FINGERPRINT=` 
-  6. Insert sdcar  into webcam
+  6. Insert sdcard into webcam
   7. Reboot
 
 ## Status
 
-Its working with Thingino Firmware build 2025/08
+It is working with Thingino Firmware build 2026/11 stable (`ciao`).
