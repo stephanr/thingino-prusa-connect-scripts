@@ -17,14 +17,9 @@ test -n "$PRUSA_CONNECT_CAMERA_TOKEN" || exit 5
 wlan_dev=$(iface_default)
 wlan_ip=$(ip r | sed -nE "/$wlan_dev/s/.+src ([0-9\.]+).+?/\1/p" | uniq)
 
-#set
-
 echo "{
   \"config\": {
     \"name\": \"$(hostname -s)\",
-    \"firmware\": \"$BUILD_ID\",
-    \"manufacturer\": \"$ID\",
-    \"model\": \"$IMAGE_ID\",
     \"resolution\": {
       \"width\": $(sensor width),
       \"height\": $(sensor height)
@@ -34,6 +29,13 @@ echo "{
       \"wifi_ipv4\": \"$wlan_ip\",
       \"wifi_ssid\": \"$wlan_ssid\"
     }
+  },
+  \"features\": [\"snapshot\"],
+  \"device\": {
+    \"type\": \"ESP32\",
+    \"model\": \"${NAME}-webcam\",
+    \"firmware_version\": \"$(echo $BUILD_ID | cut -d',' -f 1 | cut -b0-16)\",
+    \"hardware_version\": \"$(echo $IMAGE_ID | cut -b0-32)\"
   }
 }" >$INFO_TMP
 

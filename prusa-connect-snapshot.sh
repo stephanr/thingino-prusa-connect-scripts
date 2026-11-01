@@ -12,8 +12,6 @@ test -n "$PRUSA_CONNECT_CAMERA_FINGERPRINT" || exit 5
 test -n "$PRUSA_CONNECT_CAMERA_TOKEN" || echo "WARNING \$PRUSA_CONNECT_CAMERA_TOKEN not set, exiting."
 test -n "$PRUSA_CONNECT_CAMERA_TOKEN" || exit 5
 
-
-
 trap "logger -s -t prusa-connect SIGINT received, exiting...; exit 0" INT
 
 logger -s -t prusa-connect "Starting camera loop..."
