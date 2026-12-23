@@ -4,10 +4,10 @@ SCRIPT_DIR=$(dirname $SCRIPT_NAME)
 SCRIPT_BNAME=$(basename $SCRIPT_NAME .sh)
 
 INFO_USER_AGENT=ThinginoScripts/2.0
-INFO_TMP=/tmp/prusa-connect-info-current.json
-INFO_LAST=/tmp/prusa-connect-info-last.json
+INFO_TMP=/tmp/prusa-connect-camera-current.json
+INFO_LAST=/tmp/prusa-connect-camera-last.json
 INFO_PIDFILE="/run/lock/${SCRIPT_BNAME}.pid"
-INFO_IMAGE_NAME=/tmp/prusa-connect-snapshot
+INFO_IMAGE_NAME=/tmp/prusa-connect-camera
 
 . $SCRIPT_DIR/.env
 
@@ -113,7 +113,8 @@ logger -s -t prusa-connect "Starting camera loop..."
 while true; do
   rm -f $INFO_IMAGE_NAME.jpg
 
-  raptorctl rvd save jpeg $INFO_IMAGE_NAME.jpg 0 >/dev/null
+  test -x /bin/prudyntctl && /bin/prudyntctl snapshot -c 0 > $INFO_IMAGE_NAME.jpg
+  test -x /bin/raptorctl && /bin/raptorctl rvd save jpeg $INFO_IMAGE_NAME.jpg 0 >/dev/null
 
   image_size=$(stat -c %s $INFO_IMAGE_NAME.jpg)
 

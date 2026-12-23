@@ -24,4 +24,4 @@ MIT License
 
 ## Status
 
-It is working with Thingino Firmware build 2026/12 master branch (with `raptor` instead of `prudynt`).
+It is working with Thingino Firmware build 2026/12 stable`ciao` (with `prudynt`) as well as the master branch (with `raptor`).
