@@ -1,6 +1,6 @@
 # thingino-prusa-connect-scripts
 
-Simple scripts that will upload camera attributes an regular camera snapshots to prusa connect
+Simple scripts that will upload camera attributes and regular camera snapshots to prusa connect / Prusa Camera Service
 
 ## License
 
@@ -22,6 +22,11 @@ MIT License
   6. Insert sdcard into webcam
   7. Reboot
 
+## Troubleshooting
+
+If uploaded images contain artifacts, tearing, or other issues, it might help to reduce the upload speed by setting `MAX_UPLOAD_SPEED=64k` in `.env`
+
 ## Status
 
 It is working with Thingino Firmware build 2026/12 stable`ciao` (with `prudynt`) as well as the master branch (with `raptor`).
+This was tested on the LSC 3215672 camera (https://thingino.com/cameras/33).

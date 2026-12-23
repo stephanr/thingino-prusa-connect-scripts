@@ -99,6 +99,7 @@ else
       -H "User-Agent: ${INFO_USER_AGENT}" \
       --data "@$INFO_TMP" \
       --no-progress-meter \
+      --limit-rate ${MAX_UPLOAD_SPEED:-256k} \
       -w "\nInfo update status: %{http_code}\n" \
       ${CURL_EXTRA_PARAMS} \
       && cat "$INFO_TMP" > "$INFO_LAST" 
@@ -127,6 +128,7 @@ while true; do
     -H "User-Agent: ${INFO_USER_AGENT}" \
     --data-binary "@$INFO_IMAGE_NAME.jpg" \
     --no-progress-meter \
+    --limit-rate ${MAX_UPLOAD_SPEED:-256k} \
     --output $INFO_IMAGE_NAME.response \
     -w "Snapshot upload status: %{http_code}\n" \
     ${CURL_EXTRA_PARAMS} | logger -t prusa-connect
