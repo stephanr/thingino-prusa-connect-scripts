@@ -8,7 +8,7 @@ MIT License
 
 ## Installation
 
-  1. Copy scripts `prusa-connect-info-json.sh`, `prusa-connect-snapshot.sh` and `run.sh` to sdcard 
+  1. Copy scripts `prusa-connect-camera.sh` and `run.sh` to sdcard 
   2. Copy and rename `.env.template` as `.env` to sdcard
   3. Open Prusa Connect
      - Select Printer
@@ -24,4 +24,4 @@ MIT License
 
 ## Status
 
-It is working with Thingino Firmware build 2026/11 stable (`ciao`).
+It is working with Thingino Firmware build 2026/12 master branch (with `raptor` instead of `prudynt`).
